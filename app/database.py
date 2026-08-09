@@ -21,6 +21,18 @@ def init_db() -> None:
     with engine.begin() as conn:
         conn.execute(text(f'CREATE SCHEMA IF NOT EXISTS "{settings.db_schema}"'))
     Base.metadata.create_all(bind=engine)
+    _run_migrations()
+
+
+def _run_migrations() -> None:
+    """Lightweight additive migrations — no Alembic, so keep these idempotent."""
+    schema = settings.db_schema
+    statements = [
+        f'ALTER TABLE "{schema}".bookings ADD COLUMN IF NOT EXISTS referred_by_code VARCHAR(10)',
+    ]
+    with engine.begin() as conn:
+        for stmt in statements:
+            conn.execute(text(stmt))
 
 
 def get_db():

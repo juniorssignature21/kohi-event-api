@@ -63,6 +63,7 @@ class Booking(Base):
     phone: Mapped[str] = mapped_column(String(30))
     occupation: Mapped[str] = mapped_column(String(150), default="")
     wants_updates: Mapped[bool] = mapped_column(Boolean, default=False)
+    referred_by_code: Mapped[str | None] = mapped_column(String(10), nullable=True, default=None)
 
     amount_due: Mapped[Decimal] = mapped_column(Numeric(12, 2), default=0)
     wallet_initial: Mapped[Decimal] = mapped_column(Numeric(12, 2), default=0)

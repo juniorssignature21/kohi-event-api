@@ -29,6 +29,7 @@ class BookingCreate(BaseModel):
     phone: str = Field(min_length=5, max_length=30)
     occupation: str = Field(default="", max_length=150)
     wants_updates: bool = False
+    referred_by_code: str | None = Field(default=None, max_length=10)
 
     @field_validator("full_name", "phone")
     @classmethod
@@ -37,6 +38,14 @@ class BookingCreate(BaseModel):
         if not v:
             raise ValueError("This field cannot be blank.")
         return v
+
+    @field_validator("referred_by_code")
+    @classmethod
+    def normalize_code(cls, v: str | None) -> str | None:
+        if v is None:
+            return None
+        v = v.strip().upper()
+        return v or None
 
 
 class RedemptionOut(BaseModel):
@@ -66,6 +75,7 @@ class BookingOut(BaseModel):
     pass_: PassOut = Field(serialization_alias="pass_info")
     redemptions: list[RedemptionOut] = []
     qr_image: str | None = None
+    referred_by_code: str | None = None
 
     model_config = {"from_attributes": True, "populate_by_name": True}
 
@@ -107,3 +117,11 @@ class BookingSummary(BaseModel):
     payment_status: str
     status: str
     created_at: datetime
+    referred_by_code: str | None = None
+
+
+class LeaderboardEntry(BaseModel):
+    code: str
+    name: str
+    referral_count: int
+    revenue: Decimal

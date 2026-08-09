@@ -7,6 +7,7 @@ from app.models import Booking, Pass
 from app.schemas import BookingCreate, BookingCreateResponse, BookingOut
 from app.services.email import send_booking_confirmation
 from app.services.flutterwave import initiate_payment
+from app.services.marketers import find_marketer
 from app.services.qr import qr_image_url, qr_png_bytes
 
 router = APIRouter(prefix="/api/bookings", tags=["bookings"])
@@ -32,15 +33,26 @@ def create_booking(payload: BookingCreate, db: Session = Depends(get_db)):
     if pass_.remaining is not None and pass_.remaining <= 0:
         raise HTTPException(status_code=400, detail=f"{pass_.name} is sold out.")
 
+    buyer_email = str(payload.email).lower()
+    referred_by_code = None
+    if payload.referred_by_code:
+        marketer = find_marketer(db, payload.referred_by_code)
+        if not marketer:
+            raise HTTPException(status_code=400, detail="Invalid referral code.")
+        if marketer["email"] and marketer["email"].lower() == buyer_email:
+            raise HTTPException(status_code=400, detail="You cannot use your own referral code.")
+        referred_by_code = marketer["referral_code"].upper()
+
     booking = Booking(
         pass_id=pass_.id,
         full_name=payload.full_name.strip(),
-        email=str(payload.email).lower(),
+        email=buyer_email,
         phone=payload.phone.strip(),
         occupation=payload.occupation.strip(),
         wants_updates=payload.wants_updates,
         amount_due=pass_.price,
         wallet_initial=pass_.voucher_value,
+        referred_by_code=referred_by_code,
     )
 
     is_free = pass_.price <= 0

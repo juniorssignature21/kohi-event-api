@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
 from app.database import init_db
-from app.routers import bookings, passes, payments, staff
+from app.routers import bookings, leaderboard, passes, payments, staff
 from app.seed import seed_passes
 
 settings = get_settings()
@@ -22,6 +22,7 @@ app.include_router(passes.router)
 app.include_router(bookings.router)
 app.include_router(payments.router)
 app.include_router(staff.router)
+app.include_router(leaderboard.router)
 
 
 

@@ -52,6 +52,7 @@ def list_bookings(q: str = "", db: Session = Depends(get_db)):
             payment_status=b.payment_status,
             status=b.status,
             created_at=b.created_at,
+            referred_by_code=b.referred_by_code,
         )
         for b in bookings
     ]
