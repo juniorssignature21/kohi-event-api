@@ -9,7 +9,7 @@ from app.models import Booking
 from app.schemas import BookingOut, PaymentVerifyRequest
 from app.services.email import send_booking_confirmation
 from app.services.flutterwave import verify_transaction
-from app.services.qr import qr_data_url
+from app.services.qr import qr_image_url
 
 router = APIRouter(prefix="/api/payments", tags=["payments"])
 
@@ -27,7 +27,7 @@ def verify_payment(payload: PaymentVerifyRequest, db: Session = Depends(get_db))
 
     if booking.payment_status == "PAID":
         out = BookingOut.model_validate(booking)
-        out.qr_image = qr_data_url(booking.qr_token)
+        out.qr_image = qr_image_url(booking.qr_token)
         return out
 
     if payload.status not in ("successful", "completed") or not payload.transaction_id:

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
@@ -7,7 +7,7 @@ from app.models import Booking, Pass
 from app.schemas import BookingCreate, BookingCreateResponse, BookingOut
 from app.services.email import send_booking_confirmation
 from app.services.flutterwave import initiate_payment
-from app.services.qr import qr_data_url
+from app.services.qr import qr_image_url, qr_png_bytes
 
 router = APIRouter(prefix="/api/bookings", tags=["bookings"])
 
@@ -85,5 +85,11 @@ def create_booking(payload: BookingCreate, db: Session = Depends(get_db)):
 def get_booking_by_token(qr_token: str, db: Session = Depends(get_db)):
     booking = _get_booking_or_404(db, qr_token)
     out = BookingOut.model_validate(booking)
-    out.qr_image = qr_data_url(booking.qr_token)
+    out.qr_image = qr_image_url(booking.qr_token)
     return out
+
+
+@router.get("/pass/{qr_token}/qr.png")
+def get_booking_qr_png(qr_token: str, db: Session = Depends(get_db)):
+    _get_booking_or_404(db, qr_token)
+    return Response(content=qr_png_bytes(qr_token), media_type="image/png")

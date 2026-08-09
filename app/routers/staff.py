@@ -6,7 +6,7 @@ from app.config import get_settings
 from app.database import get_db
 from app.models import Booking, Redemption
 from app.schemas import BookingOut, BookingSummary, RedeemRequest, StaffLoginRequest
-from app.services.qr import qr_data_url
+from app.services.qr import qr_image_url
 
 router = APIRouter(prefix="/api/staff", tags=["staff"])
 settings = get_settings()
@@ -89,5 +89,5 @@ def redeem(payload: RedeemRequest, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(booking)
     out = BookingOut.model_validate(booking)
-    out.qr_image = qr_data_url(booking.qr_token)
+    out.qr_image = qr_image_url(booking.qr_token)
     return out

@@ -4,7 +4,7 @@ import resend
 
 from app.config import get_settings
 from app.models import Booking
-from app.services.qr import pass_url, qr_data_url
+from app.services.qr import pass_url, qr_image_url
 
 logger = logging.getLogger(__name__)
 settings = get_settings()
@@ -17,7 +17,7 @@ def send_booking_confirmation(booking: Booking) -> bool:
         return False
 
     link = pass_url(booking.qr_token)
-    qr_src = qr_data_url(booking.qr_token)
+    qr_src = qr_image_url(booking.qr_token)
     wallet_html = ""
     if booking.wallet_initial and float(booking.wallet_initial) > 0:
         wallet_html = f"""

@@ -24,6 +24,11 @@ app.include_router(payments.router)
 app.include_router(staff.router)
 
 
+
+@app.get("/")
+def home():
+    return {"message": "Kohi Event API is running"}
+
 @app.on_event("startup")
 def on_startup() -> None:
     init_db()
