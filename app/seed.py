@@ -5,31 +5,28 @@ PASSES = [
     {
         "code": "explorer",
         "name": "Explorer Pass",
-        "tagline": "Perfect for anyone who wants to visit Demo Day and explore.",
+        "tagline": "Explore. Discover. Belong.",
         "price": 0,
         "voucher_value": 0,
         "sort_order": 1,
         "description": (
-            "Perfect for: Anyone who wants to visit Demo Day, experience the "
-            "atmosphere, explore exhibitions and discover what LearnFactory and "
-            "NueLuks Studio are building."
+            "Designed for anyone who simply wants to experience Demo Day — "
+            "maximum accessibility and foot traffic."
         ),
         "includes": [
-            "Entry into Demo Day",
-            "Access to Exhibition Village",
-            "Access to Innovation Booths",
-            "Access to Sponsor Booths",
-            "Access to Marketplace",
-            "Access to Kohi Village",
-            "Access to Photo Spots",
-            "Opportunity to register interest for future programs",
+            "General venue access",
+            "Public exhibition areas & student project booths",
+            "Games & creative activities",
+            "Public areas of Kohi Village",
+            "Main Stage public sessions",
+            "Cantaball Final",
+            "Awards",
+            "Public entertainment & performances",
         ],
         "excludes": [
-            "Reserved seating at the Main Stage",
-            "Redeemable refreshments",
-            "Networking Lounge",
-            "Merchandise discounts",
-            "Priority seating",
+            "Creator/Investor Lounge",
+            "Restricted Creator/Investor sessions",
+            "VVIP areas",
         ],
         "redemption_note": "",
         "capacity": None,
@@ -37,113 +34,95 @@ PASSES = [
     {
         "code": "community",
         "name": "Community Pass",
-        "tagline": "Come for the experience.",
-        "price": 2000,
-        "voucher_value": 2000,
+        "tagline": "Experience More.",
+        "price": 1000,
+        "voucher_value": 1000,
         "sort_order": 2,
         "description": (
-            "Designed for visitors who want to enjoy Demo Day while also "
-            "supporting the event."
+            "The entry-level paid experience — the best way to experience "
+            "more of Demo Day without committing to the full premium "
+            "experience."
         ),
         "includes": [
             "Everything in the Explorer Pass",
-            "One redeemable refreshment voucher",
-            "Reserved Community Seating",
-            "Demo Day souvenir wristband",
-            "Priority access to selected activities",
+            "General venue, exhibition & games/creative activities",
+            "Kohi Village access",
+            "Main Stage public programme",
+            "Cantaball & Awards",
+            "Selected enhanced audience areas",
+            "Kohi Dojo experience/benefits per the redemption structure",
         ],
-        "excludes": [],
+        "excludes": [
+            "Creator/Investor Lounge",
+            "Restricted Creator/Investor sessions",
+            "VVIP areas",
+        ],
         "redemption_note": (
-            "Your digital voucher can be redeemed at any participating stall "
-            "inside Kohi Village. Choose any item(s) worth ₦2,000 — coffee, "
-            "healthy tea, juice, sandwich, buns, pastries, or combo meals. If "
-            "your order exceeds ₦2,000, simply pay the balance."
+            "Your ₦1,000 voucher can be redeemed at Kohi Dojo and "
+            "participating Kohi Village stalls as part of the Kohi Dojo "
+            "experience."
         ),
         "capacity": None,
     },
     {
-        "code": "creator",
-        "name": "Creator Pass",
-        "tagline": "For creators, dreamers and builders.",
-        "price": 5000,
-        "voucher_value": 5000,
+        "code": "creator_investor",
+        "name": "Creator / Investor Pass",
+        "tagline": "Create. Connect. Invest.",
+        "price": 2000,
+        "voucher_value": 2000,
         "sort_order": 3,
-        "description": "Designed for people who want a richer Demo Day experience.",
+        "description": (
+            "The important networking pass — this is where Demo Day begins "
+            "transitioning from student exhibition into investment and "
+            "ecosystem building."
+        ),
         "includes": [
-            "Everything in Community Pass",
-            "Refreshment voucher worth ₦5,000",
-            "Premium Reserved Seating",
-            "Priority Check-in",
-            "Merchandise Discount",
-            "Exclusive Creator Badge",
-            "Access to Creator Networking Session",
+            "Everything in the Community Pass",
+            "Exclusive access to the Creator/Investor Lounge Series (Main Stage)",
+            "Creator conversations & investor networking",
+            "Student founder introductions",
+            "Industry conversations & special guest discussions",
+            "Access to selected networking sessions",
         ],
-        "excludes": [],
+        "excludes": [
+            "VVIP seating & priority access",
+            "Dedicated VVIP hospitality",
+            "Stakeholder networking",
+        ],
         "redemption_note": (
-            "Redeem your ₦5,000 voucher at any Kohi Village stall. Mix and "
-            "match food and drinks however you like — coffee + sandwich + "
-            "juice, tea + pastries + shawarma, or any equivalent combination."
+            "Redeem your ₦2,000 voucher across Kohi Village while enjoying "
+            "full Creator/Investor Lounge access."
         ),
         "capacity": None,
     },
     {
-        "code": "innovation",
-        "name": "Innovation Pass",
-        "tagline": "The complete Demo Day experience.",
+        "code": "vvip",
+        "name": "VVIP / Stakeholder Pass",
+        "tagline": "The Inner Circle.",
         "price": 10000,
         "voucher_value": 10000,
         "sort_order": 4,
         "description": (
-            "Designed for founders, professionals, sponsors, investors and "
-            "guests who want full access."
+            "Reserved for major stakeholders, investors, government "
+            "representatives, sponsors, industry leaders, special guests and "
+            "strategic partners — less a ticket, more an invitation into the "
+            "ecosystem being built around Flow!"
         ),
         "includes": [
-            "Everything in Creator Pass",
-            "Refreshment voucher worth ₦10,000",
-            "VIP Seating",
-            "Fast Track Entry",
-            "Investor & Partner Networking",
-            "Meet the Creators Session",
-            "Behind-the-scenes Tour",
-            "Limited Edition Demo Day Merchandise",
-            "Professional Photo Opportunity",
-            "Recognition on the Supporters Wall",
+            "Everything in the Creator/Investor Pass",
+            "Premium access & VVIP seating",
+            "Priority access throughout the day",
+            "Stakeholder networking",
+            "Special guest interactions",
+            "Dedicated hospitality",
+            "Selected private sessions",
         ],
         "excludes": [],
         "redemption_note": (
-            "Redeem your voucher at any stall inside Kohi Village. Buy food, "
-            "buy drinks, purchase merchandise, or split the voucher across "
-            "multiple vendors — everything is deducted digitally until the "
-            "full ₦10,000 value is used."
+            "Redeem your ₦10,000 voucher anywhere inside Kohi Village, plus "
+            "enjoy dedicated VVIP hospitality throughout Demo Day."
         ),
         "capacity": None,
-    },
-    {
-        "code": "founders",
-        "name": "Founder's Pass",
-        "tagline": "A limited pass for alumni, business owners, community leaders and supporters.",
-        "price": 25000,
-        "voucher_value": 25000,
-        "sort_order": 5,
-        "description": (
-            "A limited pass aimed at alumni, business owners, community "
-            "leaders, and supporters of Flow! Demo Day."
-        ),
-        "includes": [
-            "Everything in the Innovation Pass",
-            "Priority front-row seating",
-            "Full ₦25,000 redeemable balance across Kohi Village",
-            "Exclusive Demo Day gift box",
-            "Meet-and-greet with the organizing team",
-            "Recognition as a Founding Supporter of Flow! Demo Day 2026",
-            "Early access to future Kohi Dojo and NueLuks Studio events",
-        ],
-        "excludes": [],
-        "redemption_note": (
-            "The entire ₦25,000 is redeemable within Kohi Village — split it "
-            "across as many stalls as you like."
-        ),
-        "capacity": 30,
     },
 ]
 
@@ -152,6 +131,7 @@ def seed_passes() -> None:
     db = SessionLocal()
     try:
         existing = {p.code: p for p in db.query(Pass).all()}
+        new_codes = {data["code"] for data in PASSES}
         for data in PASSES:
             if data["code"] in existing:
                 p = existing[data["code"]]
@@ -159,6 +139,9 @@ def seed_passes() -> None:
                     setattr(p, key, value)
             else:
                 db.add(Pass(**data))
+        for code, p in existing.items():
+            if code not in new_codes:
+                p.is_active = False
         db.commit()
     finally:
         db.close()

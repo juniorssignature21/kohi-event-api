@@ -30,7 +30,7 @@ class Settings(BaseSettings):
 
     event_name: str = "FLOW! Demo Day 2026"
     event_theme: str = "Create. Build. Belong."
-    event_date_label: str = "Date & venue: TBA"
+    event_date_label: str = "Wednesday, 19 August 2026"
 
     @property
     def database_url(self) -> str:
