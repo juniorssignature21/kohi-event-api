@@ -26,7 +26,6 @@ PASSES = [
         "excludes": [
             "Creator/Investor Lounge",
             "Restricted Creator/Investor sessions",
-            "VVIP areas",
         ],
         "redemption_note": "",
         "capacity": None,
@@ -44,6 +43,7 @@ PASSES = [
             "experience."
         ),
         "includes": [
+            "Passes Redeemable at Kohi Village",
             "Everything in the Explorer Pass",
             "General venue, exhibition & games/creative activities",
             "Kohi Village access",
@@ -55,7 +55,6 @@ PASSES = [
         "excludes": [
             "Creator/Investor Lounge",
             "Restricted Creator/Investor sessions",
-            "VVIP areas",
         ],
         "redemption_note": (
             "Your ₦1,000 voucher can be redeemed at Kohi Dojo and "
@@ -77,6 +76,7 @@ PASSES = [
             "ecosystem building."
         ),
         "includes": [
+            "Passes Redeemable at Kohi Village",
             "Everything in the Community Pass",
             "Exclusive access to the Creator/Investor Lounge Series (Main Stage)",
             "Creator conversations & investor networking",
@@ -84,43 +84,10 @@ PASSES = [
             "Industry conversations & special guest discussions",
             "Access to selected networking sessions",
         ],
-        "excludes": [
-            "VVIP seating & priority access",
-            "Dedicated VVIP hospitality",
-            "Stakeholder networking",
-        ],
+        "excludes": [],
         "redemption_note": (
             "Redeem your ₦2,000 voucher across Kohi Village while enjoying "
             "full Creator/Investor Lounge access."
-        ),
-        "capacity": None,
-    },
-    {
-        "code": "vvip",
-        "name": "VVIP / Stakeholder Pass",
-        "tagline": "The Inner Circle.",
-        "price": 10000,
-        "voucher_value": 10000,
-        "sort_order": 4,
-        "description": (
-            "Reserved for major stakeholders, investors, government "
-            "representatives, sponsors, industry leaders, special guests and "
-            "strategic partners — less a ticket, more an invitation into the "
-            "ecosystem being built around Flow!"
-        ),
-        "includes": [
-            "Everything in the Creator/Investor Pass",
-            "Premium access & VVIP seating",
-            "Priority access throughout the day",
-            "Stakeholder networking",
-            "Special guest interactions",
-            "Dedicated hospitality",
-            "Selected private sessions",
-        ],
-        "excludes": [],
-        "redemption_note": (
-            "Redeem your ₦10,000 voucher anywhere inside Kohi Village, plus "
-            "enjoy dedicated VVIP hospitality throughout Demo Day."
         ),
         "capacity": None,
     },
