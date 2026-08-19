@@ -36,10 +36,10 @@ def get_leaderboard(db: Session, limit: int = 50) -> list[Row]:
                 COUNT(b.id) AS referral_count,
                 COALESCE(SUM(b.amount_due), 0) AS revenue
             FROM public.authapp_user u
-            JOIN "{schema}".bookings b
+            LEFT JOIN "{schema}".bookings b
                 ON upper(b.referred_by_code) = upper(u.referral_code)
                 AND b.status = 'CONFIRMED'
-            WHERE u.is_marketer = true
+            WHERE u.is_marketer = true AND u.referral_code IS NOT NULL
             GROUP BY u.referral_code, u.username, u.first_name, u.last_name
             ORDER BY referral_count DESC, revenue DESC
             LIMIT :limit
